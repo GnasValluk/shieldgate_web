@@ -51,7 +51,7 @@ export const en: SiteContent = {
     strip: [
       "No installer",
       "No drivers",
-      "No background service by default",
+      "No Windows service to install",
       "Vietnamese and English",
     ],
     problem: {
@@ -351,63 +351,65 @@ export const en: SiteContent = {
   changelogPage: {
     meta: {
       title: "Changelog",
-      description: "Key milestones for ShieldGate from 2.0 through 3.3.1.",
+      description: "Release history for ShieldGate, from 1.0 through 3.3.1.",
     },
     eyebrow: "Changelog",
     title: "Changelog",
-    lead: "Key milestones for ShieldGate. Full notes and downloads live in the GitHub releases.",
+    lead: "Every release, newest first. Full notes and the binaries live in the GitHub releases.",
     entries: [
       {
         version: "3.3.1",
         date: "28 Nov 2026",
         items: [
-          "Switching tabs no longer misaligns a scrolled page: every page lays itself out and restores the offset.",
-          "Smoother wheel scrolling: about 54 px per notch instead of a 120 px jump.",
-          "Long descriptions are no longer cut off; the folder picker closes with one click.",
+          "First release after 3.0.1, so it ships 3.1, 3.2 and 3.3 together: fake-folder cleanup, stronger shortcut rules, registry protection.",
+          "Switching tabs no longer misaligns a page you had scrolled; each page lays itself out and restores the offset.",
+          "Wheel scrolling moves about 54 px per notch instead of jumping 120 px, and long descriptions are no longer clipped.",
+          "The folder picker closes with one click.",
         ],
       },
       {
-        version: "3.3",
-        date: "2026",
+        version: "3.0.1",
+        date: "26 Nov 2026",
         items: [
-          "Explorer view flags are compared with this PC, not with a fixed default.",
-          "HKLM policy locks are checked too; the policy ShieldGate sets is restored and logged if changed.",
-          "Registry fixes are read back; a write that does not stick is reported as failed.",
-        ],
-      },
-      {
-        version: "3.2",
-        date: "2026",
-        items: [
-          "Stronger shortcut rules: hidden same-name documents, drive-lookalike names, padded arguments.",
-          "autorun.inf is read by structure; .dat/.ini/.db payloads carrying a PE header are detected.",
-          "Fake RECYCLER.BIN folders and generic root executables are listed as suspicious.",
-        ],
-      },
-      {
-        version: "3.1",
-        date: "2026",
-        items: [
-          "Finish a fake folder: quarantine payloads, restore Base64 names, move it to Recovered.",
-          "Refuses while an executable remains; never overwrites and never deletes a document.",
+          "Fixes the folder picker reopening right after you closed it, which made cancelling take two clicks.",
+          "Adds issue templates with the privacy rule and the out-of-scope list stated up front.",
         ],
       },
       {
         version: "3.0",
-        date: "2026",
+        date: "26 Nov 2026",
         items: [
-          "A standard-user GUI can clean a whole drive when background protection runs as SYSTEM, over a named pipe.",
-          "The pipe accepts only the installed GUI, checked by PID, path, session, SID and SHA-256.",
-          "Off by default; enable with --pipe on as administrator.",
+          "A GUI without administrator rights can clean a whole drive while background protection, running as SYSTEM, does the work.",
+          "The pipe takes one local client at a time and checks PID, image path, session, user SID and SHA-256 against the installed exe.",
+          "Off by default; enable it with --pipe on as administrator. Folder scans keep using files and ACLs.",
+        ],
+      },
+      {
+        version: "2.1",
+        date: "20 Nov 2026",
+        items: [
+          "Fixes the re-infection loop by reversing the order: stop processes and services, remove tasks and WMI subscriptions, then quarantine.",
+          "A running process whose image sits next to known payloads is reported and its image queued for quarantine.",
+          "Services and drivers are checked, and hidden scheduled tasks are read from their XML.",
+          "Cleaning the same volume three times in ten minutes raises a warning and starts a read-only hunt for the source.",
         ],
       },
       {
         version: "2.0",
-        date: "2026",
+        date: "17 Nov 2026",
         items: [
-          "Detection rules moved to rules.json and can be updated without a rebuild.",
-          "New detectors for double extensions, RLO, root scripts, NTLM leaks, ADS and Office macros.",
+          "Detection rules moved to rules.json and can be changed without a rebuild.",
+          "New detectors for double extensions, right-to-left overrides, root scripts, NTLM leaks, alternate data streams and Office macros.",
           "Peripheral inventory, event timeline and the drive repair page.",
+        ],
+      },
+      {
+        version: "1.0",
+        date: "16 Nov 2026",
+        items: [
+          "First stable release: scans drives, startup entries, tasks and user folders for shortcut-virus traces, with quarantine and restore.",
+          "Explorer registry guard repairs folder commands, .exe associations and hidden-file settings, with a reg export before every change.",
+          "Background protection scans on plug-in, rechecks removable roots every 10 seconds and lives in the tray.",
         ],
       },
     ],

@@ -51,7 +51,7 @@ export const vi: SiteContent = {
     strip: [
       "Không cần cài đặt",
       "Không driver",
-      "Không dịch vụ nền mặc định",
+      "Không cài dịch vụ hệ thống",
       "Tiếng Việt và English",
     ],
     problem: {
@@ -351,63 +351,65 @@ export const vi: SiteContent = {
   changelogPage: {
     meta: {
       title: "Lịch sử thay đổi",
-      description: "Các mốc chính của ShieldGate từ 2.0 tới 3.3.1.",
+      description: "Lịch sử phát hành ShieldGate, từ 1.0 tới 3.3.1.",
     },
     eyebrow: "Lịch sử",
     title: "Lịch sử thay đổi",
-    lead: "Các mốc chính của ShieldGate. Danh sách đầy đủ và tệp tải nằm trong ghi chú phát hành trên GitHub.",
+    lead: "Từng bản phát hành, mới nhất trước. Ghi chú đầy đủ và tệp tải nằm trong mục Releases trên GitHub.",
     entries: [
       {
         version: "3.3.1",
         date: "28/11/2026",
         items: [
-          "Đổi tab không còn làm lệch trang đã cuộn: mỗi trang tự căn lại và khôi phục vị trí.",
-          "Lăn chuột mượt hơn: mỗi nấc khoảng 54 px thay vì nhảy 120 px.",
-          "Mô tả dài không còn bị cắt dòng; hộp chọn thư mục đóng bằng một cú nhấp.",
+          "Bản đầu tiên sau 3.0.1 nên gộp cả 3.1, 3.2 và 3.3: dọn thư mục giả, luật shortcut chặt hơn, bảo vệ registry.",
+          "Đổi tab không còn làm lệch trang đã cuộn; mỗi trang tự căn lại và khôi phục vị trí.",
+          "Lăn chuột mượt hơn: mỗi nấc khoảng 54 px thay vì nhảy 120 px; mô tả dài không còn bị cắt dòng.",
+          "Hộp chọn thư mục đóng bằng một cú nhấp.",
         ],
       },
       {
-        version: "3.3",
-        date: "2026",
+        version: "3.0.1",
+        date: "26/11/2026",
         items: [
-          "Cờ Explorer được so với chính máy này, không so với một mặc định cố định.",
-          "Kiểm tra cả khoá HKLM; chính sách ShieldGate đặt được bảo vệ và ghi log khi bị đổi.",
-          "Sửa registry được đọc lại để xác nhận; ghi không dính bị báo thất bại.",
-        ],
-      },
-      {
-        version: "3.2",
-        date: "2026",
-        items: [
-          "Luật shortcut mạnh hơn: shortcut trùng tên tài liệu, tên giả dạng ổ, tham số bị đệm.",
-          "autorun.inf đọc theo cấu trúc; payload đổi đuôi .dat/.ini/.db bị phát hiện.",
-          "Thư mục giả RECYCLER.BIN và .exe gốc ổ chung chung được xếp vào mục nghi vấn.",
-        ],
-      },
-      {
-        version: "3.1",
-        date: "2026",
-        items: [
-          "Xử lý trọn thư mục giả: cách ly payload, khôi phục tên Base64, chuyển sang Recovered.",
-          "Từ chối khi còn tệp chạy được; không ghi đè và không xoá tài liệu.",
+          "Sửa lỗi hộp chọn thư mục mở lại ngay sau khi đóng, khiến phải bấm hai lần mới huỷ được.",
+          "Thêm mẫu báo lỗi/đề xuất, ghi rõ quy tắc riêng tư và danh sách việc ngoài phạm vi.",
         ],
       },
       {
         version: "3.0",
-        date: "2026",
+        date: "26/11/2026",
         items: [
-          "GUI quyền thường dọn được toàn ổ khi bảo vệ nền chạy bằng SYSTEM, qua named pipe.",
-          "Pipe chỉ nhận đúng GUI đã cài, kiểm tra PID, đường dẫn, phiên, SID và SHA-256.",
-          "Mặc định tắt; bật bằng --pipe on với quyền quản trị.",
+          "GUI không có quyền quản trị vẫn dọn được toàn ổ, còn bảo vệ nền chạy bằng SYSTEM thực hiện.",
+          "Pipe chỉ nhận một client nội bộ mỗi lần, kiểm tra PID, đường dẫn tệp chạy, phiên, SID người dùng và SHA-256 với tệp đã cài.",
+          "Mặc định tắt; bật bằng --pipe on với quyền quản trị. Quét thư mục vẫn đi theo tệp và ACL.",
+        ],
+      },
+      {
+        version: "2.1",
+        date: "20/11/2026",
+        items: [
+          "Sửa vòng lây lại bằng cách đảo thứ tự: dừng tiến trình và dịch vụ, gỡ tác vụ và WMI, rồi mới cách ly.",
+          "Tiến trình đang chạy mà tệp nằm cạnh payload đã biết sẽ bị báo và đưa vào hàng đợi cách ly.",
+          "Kiểm tra cả dịch vụ và driver; tác vụ ẩn được đọc từ XML.",
+          "Dọn cùng một ổ ba lần trong mười phút sẽ cảnh báo và chạy truy tìm nguồn ở chế độ chỉ đọc.",
         ],
       },
       {
         version: "2.0",
-        date: "2026",
+        date: "17/11/2026",
         items: [
-          "Luật phát hiện chuyển sang rules.json, cập nhật không cần build lại.",
-          "Thêm detector cho tên hai đuôi, RLO, script gốc ổ, NTLM, ADS và macro Office.",
-          "Kiểm kê thiết bị, dòng thời gian sự kiện và trang sửa ổ.",
+          "Luật phát hiện chuyển sang rules.json, sửa không cần build lại.",
+          "Thêm detector cho tên hai đuôi, ký tự RLO, script gốc ổ, rò rỉ NTLM, alternate data stream và macro Office.",
+          "Kiểm kê thiết bị ngoại vi, dòng thời gian sự kiện và trang sửa ổ.",
+        ],
+      },
+      {
+        version: "1.0",
+        date: "16/11/2026",
+        items: [
+          "Bản ổn định đầu tiên: quét ổ, mục khởi động, tác vụ hẹn giờ và thư mục người dùng tìm dấu vết virus shortcut, có cách ly và phục hồi.",
+          "Bảo vệ registry Explorer: sửa lệnh mở thư mục, liên kết .exe, thiết lập hiện tệp ẩn; mỗi lần sửa đều reg export trước.",
+          "Bảo vệ nền quét khi cắm ổ, kiểm tra lại gốc ổ di động mỗi 10 giây và có biểu tượng khay hệ thống.",
         ],
       },
     ],
