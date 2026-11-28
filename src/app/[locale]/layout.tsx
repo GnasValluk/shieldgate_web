@@ -61,12 +61,13 @@ export async function generateMetadata({
     category: "technology",
     keywords: [
       "ShieldGate",
-      "USB virus",
-      "shortcut virus",
+      "peripheral security",
       "removable drive security",
+      "USB protection",
+      "registry repair",
       "Windows security",
-      "virus USB",
-      "mã độc USB",
+      "bảo vệ thiết bị ngoại vi",
+      "sửa registry",
     ],
     alternates: {
       canonical: `/${locale}`,

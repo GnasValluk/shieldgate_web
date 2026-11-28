@@ -2,9 +2,9 @@ import type { SiteContent } from "./types";
 
 export const vi: SiteContent = {
   meta: {
-    title: "ShieldGate — Dọn virus USB và sửa hậu quả trên Windows",
+    title: "ShieldGate — Bảo vệ kết nối và khắc phục hậu quả trên Windows",
     description:
-      "Công cụ Windows quét ổ rời, cách ly payload và sửa những gì virus USB để lại. Một tệp .exe, không cần cài đặt, không telemetry.",
+      "Công cụ Windows kiểm tra thiết bị ngoại vi, cách ly mối nguy và sửa những gì đã lọt vào máy. Một tệp .exe, không cần cài đặt, không telemetry.",
     ogAlt: "ShieldGate — bảo vệ thiết bị ngoại vi trên Windows",
   },
   nav: {
@@ -35,9 +35,9 @@ export const vi: SiteContent = {
   home: {
     hero: {
       badge: "v3.3.1 · Windows 7 trở lên · MIT",
-      title: "Dọn virus USB.",
-      accent: "Sửa cả hậu quả.",
-      lead: "ShieldGate quét ổ rời, cách ly payload và xử lý những gì virus shortcut để lại trên máy: thư mục ẩn, tài liệu bị đổi tên, khoá Run, tác vụ hẹn giờ. Một tệp .exe, không cần cài đặt, không telemetry.",
+      title: "Bảo vệ kết nối.",
+      accent: "Khắc phục hậu quả.",
+      lead: "ShieldGate kiểm tra ổ rời, thẻ nhớ, điện thoại và thiết bị USB ngay khi cắm vào, cách ly thứ nguy hiểm, rồi dọn dẹp và sửa những gì đã lọt vào Windows: mục khởi động, tác vụ hẹn giờ, Registry, tệp bị ẩn. Một tệp .exe, không cần cài đặt, không telemetry.",
       primary: "Tải bản 3.3.1",
       secondary: "Xem mã nguồn",
       note: "694 KB · Miễn phí · Mã nguồn mở",
@@ -56,19 +56,19 @@ export const vi: SiteContent = {
     ],
     problem: {
       eyebrow: "Vấn đề",
-      title: "Virus USB không dừng ở ổ rời.",
-      lead: "Nó để lại shortcut giả, thư mục ẩn và payload trá hình. Chỉ xoá tệp trên ổ mà không sửa máy thì lần sau cắm ổ vào, mọi thứ lây lại từ đầu.",
+      title: "Mã độc không dừng ở ổ rời.",
+      lead: "Thiết bị lạ cắm vào là mang theo tệp trá hình, thư mục giả và cả những gì đã ghi sẵn vào Windows. Chỉ dọn trên ổ mà không sửa máy thì lần cắm sau lại bắt đầu từ đầu.",
       items: [
         {
-          title: "Shortcut dẫn tới payload",
-          body: "Tệp .lnk trùng tên tài liệu nhưng trỏ vào thư mục ẩn hoặc một .exe đã đổi tên. Mở nhầm một lần là đủ để lây.",
+          title: "Dữ liệu bị giấu sau lớp vỏ",
+          body: "Shortcut hoặc thư mục trùng tên tài liệu, trỏ vào payload hay thư mục ẩn. Mở nhầm một lần là đủ để lây.",
         },
         {
           title: "Thư mục giả, tên bị mã hoá",
           body: "Docusment thay cho Documents. Tài liệu bị đổi sang Base64, payload nằm lẫn bên trong để thư mục trông như còn nguyên.",
         },
         {
-          title: "Payload mang chữ ký thật",
+          title: "Tệp độc mang chữ ký thật",
           body: "1.exe là bản Opera được ký hợp lệ, dùng làm mồi. Chữ ký tốt không đủ để kết luận một tệp là an toàn.",
         },
       ],
@@ -110,6 +110,33 @@ export const vi: SiteContent = {
         },
       ],
     },
+    registry: {
+      eyebrow: "Bảo vệ Registry",
+      title: "Registry bị sửa cũng là thiệt hại.",
+      lead: "Mã độc đổi khoá Explorer để tệp vẫn ẩn, khoá Folder Options và Task Manager, hoặc trỏ lệnh mở thư mục sang payload. ShieldGate kiểm tra, sao lưu rồi mới sửa, và đọc lại để xác nhận.",
+      columns: [
+        {
+          title: "Kiểm tra",
+          items: [
+            "Lệnh mở thư mục và DelegateExecute của Explorer",
+            "Liên kết .exe, menu chuột phải, thiết lập hiện tệp ẩn",
+            "Hidden, ShowSuperHidden, HideFileExt so với chính máy này",
+            "Policy khoá Task Manager, regedit, Folder Options ở cả HKCU và HKLM",
+          ],
+        },
+        {
+          title: "Sửa",
+          items: [
+            "reg export bản sao lưu trước mỗi lần ghi",
+            "Ghi xong đọc lại; giá trị không dính bị báo thất bại, không tính là đã sửa",
+            "Chính sách ShieldGate đặt được giữ nguyên: bị chương trình khác đổi sẽ khôi phục và ghi log",
+            "Khôi phục cờ hiển thị của Explorer bằng một nút, không cần mở regedit",
+          ],
+        },
+      ],
+      note: "Chính sách do bạn hoặc quản trị viên đặt được xem là gợi ý, không phải thiệt hại. ShieldGate không sửa những gì bạn không xác nhận.",
+      link: "Đọc thêm trong hướng dẫn",
+    },
     how: {
       eyebrow: "Cách hoạt động",
       title: "Ba bước, không cấu hình.",
@@ -117,7 +144,7 @@ export const vi: SiteContent = {
       steps: [
         {
           title: "Cắm ổ và quét",
-          body: "ShieldGate đọc cấu trúc shortcut, marker thư mục, tên tệp và hash. Payload bị đổi tên vẫn khớp.",
+          body: "ShieldGate đọc cấu trúc tệp, marker thư mục, tên và hash. Payload bị đổi tên vẫn khớp.",
         },
         {
           title: "Xem trước khi xử lý",
@@ -125,7 +152,7 @@ export const vi: SiteContent = {
         },
         {
           title: "Cách ly và sửa máy",
-          body: "Dọn payload, khôi phục tên tài liệu, đưa dữ liệu ra khỏi thư mục ẩn, rồi xử lý những gì virus đã ghi vào Windows.",
+          body: "Dọn payload, khôi phục tên tài liệu, đưa dữ liệu ra khỏi thư mục ẩn, rồi xử lý những gì mã độc đã ghi vào Windows.",
         },
       ],
       image: {
@@ -235,6 +262,10 @@ export const vi: SiteContent = {
         {
           q: "Vì sao Windows SmartScreen cảnh báo?",
           a: "Bản phát hành hiện chưa ký số. Đối chiếu SHA-256 trong ghi chú phát hành trước khi chạy. Chính sách ký nằm trong CODE_SIGNING.md.",
+        },
+        {
+          q: "ShieldGate sửa Registry những gì?",
+          a: "Lệnh mở thư mục và DelegateExecute của Explorer, liên kết .exe, thiết lập hiện tệp ẩn, và các policy khoá Task Manager, regedit, Folder Options. Mỗi lần sửa đều reg export trước rồi đọc lại để xác nhận.",
         },
         {
           q: "Có chặn được BadUSB không?",

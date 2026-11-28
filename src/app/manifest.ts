@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "ShieldGate",
     short_name: "ShieldGate",
     description:
-      "USB and peripheral defense for Windows. Scan removable drives, quarantine payloads and repair the damage.",
+      "Peripheral defense for Windows: scan removable drives, protect the registry, repair the damage.",
     start_url: "/vi",
     display: "standalone",
     background_color: "#060a08",

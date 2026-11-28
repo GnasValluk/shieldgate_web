@@ -12,6 +12,7 @@ export const site = {
   download:
     "https://github.com/GnasValluk/shieldgate/releases/latest/download/ShieldGate.exe",
   readme: "https://github.com/GnasValluk/shieldgate#readme",
+  registryDoc: "https://github.com/GnasValluk/shieldgate#protection",
   cli: "https://github.com/GnasValluk/shieldgate#command-line",
   codeSigning:
     "https://github.com/GnasValluk/shieldgate/blob/main/CODE_SIGNING.md",

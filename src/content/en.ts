@@ -2,10 +2,10 @@ import type { SiteContent } from "./types";
 
 export const en: SiteContent = {
   meta: {
-    title: "ShieldGate — Clean USB viruses and repair the damage on Windows",
+    title: "ShieldGate — Protect connections and repair the damage on Windows",
     description:
-      "A Windows tool that scans removable drives, quarantines payloads and repairs what USB viruses leave behind. One .exe, no installer, no telemetry.",
-    ogAlt: "ShieldGate — peripheral defense for Windows",
+      "A Windows tool that checks peripheral devices, quarantines what looks wrong and repairs what got through. One .exe, no installer, no telemetry.",
+    ogAlt: "ShieldGate - peripheral defense for Windows",
   },
   nav: {
     features: "Features",
@@ -35,9 +35,9 @@ export const en: SiteContent = {
   home: {
     hero: {
       badge: "v3.3.1 · Windows 7+ · MIT",
-      title: "Clean the USB virus.",
-      accent: "Fix what it left behind.",
-      lead: "ShieldGate scans removable drives, quarantines payloads, and repairs the damage shortcut viruses leave on the PC: hidden folders, renamed documents, Run keys, scheduled tasks. One .exe. No installer, no telemetry.",
+      title: "Protect the connection.",
+      accent: "Repair the damage.",
+      lead: "ShieldGate checks removable drives, memory cards, phones and USB devices the moment they connect, quarantines what looks wrong, then cleans up and repairs what got through: startup entries, scheduled tasks, the registry, hidden files. One .exe. No installer, no telemetry.",
       primary: "Download 3.3.1",
       secondary: "View source",
       note: "694 KB · Free · Open source",
@@ -56,19 +56,19 @@ export const en: SiteContent = {
     ],
     problem: {
       eyebrow: "The problem",
-      title: "A USB virus does not stay on the drive.",
-      lead: "It leaves fake shortcuts, hidden folders and disguised payloads behind. Clean the drive without fixing the PC and the next plug-in starts it over.",
+      title: "Malware does not stay on the drive.",
+      lead: "A device that connects brings disguised files, fake folders and changes already written into Windows. Clean the drive without fixing the PC and the next plug-in starts it over.",
       items: [
         {
-          title: "Shortcuts that lead to payloads",
-          body: "A .lnk file named like a document, pointing at a hidden folder or a renamed .exe. One wrong double-click is enough.",
+          title: "Data hidden behind a shell",
+          body: "A shortcut or folder named like a document, pointing at a payload or a hidden folder. One wrong double-click is enough.",
         },
         {
           title: "Fake folders, encoded names",
           body: "Docusment instead of Documents. Documents renamed to Base64, with the payload sitting inside so the folder looks untouched.",
         },
         {
-          title: "Payloads with a real signature",
+          title: "Poisoned files with a real signature",
           body: "1.exe is a validly signed Opera binary used as a decoy. A good signature does not make a file safe.",
         },
       ],
@@ -110,6 +110,33 @@ export const en: SiteContent = {
         },
       ],
     },
+    registry: {
+      eyebrow: "Registry protection",
+      title: "A changed registry is damage too.",
+      lead: "Malware edits Explorer keys so files stay hidden, locks Folder Options and Task Manager, or points the folder-open command at a payload. ShieldGate checks, backs up, then repairs, and reads every write back.",
+      columns: [
+        {
+          title: "Checks",
+          items: [
+            "The Explorer folder-open command and DelegateExecute",
+            ".exe associations, context menu, hidden-file settings",
+            "Hidden, ShowSuperHidden and HideFileExt compared with this PC",
+            "Policy locks on Task Manager, regedit and Folder Options, in HKCU and HKLM",
+          ],
+        },
+        {
+          title: "Repairs",
+          items: [
+            "A reg export backup before every write",
+            "Every write is read back; a value that does not stick is reported as failed, not repaired",
+            "Policy ShieldGate set is kept: if another program flips it, the value is restored and logged",
+            "Explorer view flags restored in one click, without opening regedit",
+          ],
+        },
+      ],
+      note: "Policies you or an administrator set are treated as suggestions, not damage. ShieldGate does not change what you did not confirm.",
+      link: "Read more in the guide",
+    },
     how: {
       eyebrow: "How it works",
       title: "Three steps, no configuration.",
@@ -117,7 +144,7 @@ export const en: SiteContent = {
       steps: [
         {
           title: "Plug in and scan",
-          body: "ShieldGate reads shortcut structure, folder markers, file names and hashes. Renamed payloads still match.",
+          body: "ShieldGate reads file structure, folder markers, names and hashes. A renamed payload still matches.",
         },
         {
           title: "Review before acting",
@@ -125,7 +152,7 @@ export const en: SiteContent = {
         },
         {
           title: "Quarantine and repair",
-          body: "Remove payloads, restore document names, move data out of hidden folders, then fix what the virus wrote into Windows.",
+          body: "Remove payloads, restore document names, move data out of hidden folders, then fix what the malware wrote into Windows.",
         },
       ],
       image: {
@@ -235,6 +262,10 @@ export const en: SiteContent = {
         {
           q: "Why does SmartScreen warn me?",
           a: "Releases are not code-signed yet. Compare the SHA-256 in the release notes before running. The signing policy is in CODE_SIGNING.md.",
+        },
+        {
+          q: "What does registry protection change?",
+          a: "The Explorer folder-open command and DelegateExecute, .exe associations, hidden-file settings, and policy locks on Task Manager, regedit and Folder Options. Every change is preceded by a reg export and read back to confirm.",
         },
         {
           q: "Does it block BadUSB?",

@@ -238,6 +238,62 @@ export default async function HomePage({ params }: HomeProps) {
         </div>
       </section>
 
+      {/* Registry protection */}
+      <section
+        id="registry"
+        className="scroll-mt-24 border-b border-line/60 py-20 sm:py-28"
+      >
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <div>
+              <Eyebrow>{home.registry.eyebrow}</Eyebrow>
+              <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
+                {home.registry.title}
+              </h2>
+              <p className="mt-4 text-pretty text-base leading-relaxed text-muted">
+                {home.registry.lead}
+              </p>
+              <a
+                href={site.registryDoc}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
+              >
+                {home.registry.link}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-surface/70 p-6 sm:p-8">
+              <div className="grid gap-8 sm:grid-cols-2">
+                {home.registry.columns.map((column) => (
+                  <div key={column.title}>
+                    <h3 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                      {column.title}
+                    </h3>
+                    <ul className="mt-5 space-y-3">
+                      {column.items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex gap-3 text-sm leading-relaxed text-muted"
+                        >
+                          <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent/70" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-8 border-t border-line pt-5 text-xs leading-relaxed text-faint">
+                {home.registry.note}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* How it works */}
       <section id="how" className="scroll-mt-24 border-b border-line/60 py-20 sm:py-28">
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">

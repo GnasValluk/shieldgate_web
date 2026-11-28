@@ -98,6 +98,14 @@ export type SiteContent = {
       lead: string;
       items: Feature[];
     };
+    registry: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      columns: { title: string; items: string[] }[];
+      note: string;
+      link: string;
+    };
     how: {
       eyebrow: string;
       title: string;
