@@ -1,12 +1,18 @@
 {
-  "name": "shieldgate_web",
-  "version": "0.1.0",
+  "name": "shieldgate-web",
+  "version": "1.0.0",
   "private": true,
+  "description": "Marketing site for ShieldGate, a Windows tool that cleans USB viruses and repairs the damage.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run build"
+  },
+  "engines": {
+    "node": ">=20.9"
   },
   "dependencies": {
     "next": "16.4.6",
